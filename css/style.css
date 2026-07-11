@@ -1,0 +1,831 @@
+/* ============================================
+   河南载高科技有限公司 - 企业网站样式
+   配色：科技蓝
+   ============================================ */
+
+/* --- CSS 变量（颜色系统）--- */
+:root {
+    --primary: #1a3a5c;
+    --primary-dark: #0f2440;
+    --primary-light: #2d5a8e;
+    --accent: #2d7dd2;
+    --accent-light: #4a9ae5;
+    --accent-dark: #1b5fa8;
+
+    --text: #2c3e50;
+    --text-light: #5a6c7d;
+    --text-muted: #8a9aa8;
+
+    --bg: #ffffff;
+    --bg-alt: #f4f6f9;
+    --bg-dark: #1a3a5c;
+
+    --border: #e0e5eb;
+    --shadow: 0 2px 16px rgba(26, 58, 92, 0.08);
+    --shadow-lg: 0 8px 32px rgba(26, 58, 92, 0.12);
+
+    --radius: 8px;
+    --radius-lg: 16px;
+
+    --max-width: 1200px;
+    --nav-height: 64px;
+
+    --font-cn: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    --font-en: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* --- 基础重置 --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+}
+
+body {
+    font-family: var(--font-cn);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- 图片占位系统 --- */
+.image-placeholder {
+    background: #e8ecf1;
+    border: 2px dashed #c5cdd8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8a9aa8;
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.3s;
+    overflow: hidden;
+    position: relative;
+}
+
+.image-placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 8px,
+        rgba(0,0,0,0.02) 8px,
+        rgba(0,0,0,0.02) 16px
+    );
+    pointer-events: none;
+}
+
+.image-placeholder.rect {
+    width: 100%;
+    min-height: 240px;
+    border-radius: var(--radius);
+}
+
+.image-placeholder.circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+/* --- 导航栏 --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-height);
+    transition: box-shadow 0.3s;
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.logo-icon {
+    font-size: 24px;
+    color: var(--accent);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+    color: var(--text-light);
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent);
+    background: rgba(45, 125, 210, 0.06);
+}
+
+/* 汉堡菜单按钮（移动端） */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1001;
+}
+
+.hamburger .bar {
+    width: 26px;
+    height: 2.5px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ============================================
+   2. 首屏 Hero
+   ============================================ */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+.hero-bg-placeholder {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0f2440 0%, #1a3a5c 30%, #2d5a8e 60%, #1a3a5c 100%);
+    z-index: 0;
+}
+
+/* 背景纹理 */
+.hero-bg-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(45, 125, 210, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(45, 125, 210, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(45, 125, 210, 0.1) 0%, transparent 70%);
+}
+
+/* 网格纹理 */
+.hero-bg-placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 36, 64, 0.55);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 24px;
+}
+
+.hero-title {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 300;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+.hero-desc {
+    font-size: clamp(14px, 1.8vw, 18px);
+    opacity: 0.8;
+    margin-bottom: 36px;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 14px 40px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    border: 2px solid var(--accent);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45, 125, 210, 0.4);
+}
+
+/* ============================================
+   通用板块样式
+   ============================================ */
+.section {
+    padding: 100px 0;
+}
+
+.section-alt {
+    background: var(--bg-alt);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.section-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    font-family: var(--font-en);
+}
+
+.section-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* ============================================
+   3. 关于我们
+   ============================================ */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image .image-placeholder {
+    min-height: 380px;
+}
+
+.about-text h3 {
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 14px;
+}
+
+.about-text h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.about-text p {
+    color: var(--text-light);
+    margin-bottom: 14px;
+    text-indent: 2em;
+    line-height: 1.9;
+}
+
+.about-text .highlight {
+    color: var(--accent);
+    font-weight: 600;
+    background: rgba(45, 125, 210, 0.06);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.about-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   4. 产品与服务
+   ============================================ */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.35s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.product-card .product-img {
+    min-height: 200px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-info {
+    padding: 20px 24px;
+}
+
+.product-info h4 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ============================================
+   5. 技术团队
+   ============================================ */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: all 0.35s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.team-avatar {
+    margin: 0 auto 20px;
+}
+
+.team-card h4 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.team-title {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.team-bio {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* ============================================
+   6. 核心优势
+   ============================================ */
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.advantage-item {
+    text-align: center;
+    padding: 40px 28px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: all 0.35s ease;
+}
+
+.advantage-item:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.advantage-icon {
+    width: 72px;
+    height: 72px;
+    line-height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(45, 125, 210, 0.1), rgba(26, 58, 92, 0.1));
+    color: var(--accent);
+    font-size: 30px;
+    margin: 0 auto 20px;
+    transition: all 0.35s;
+}
+
+.advantage-item:hover .advantage-icon {
+    background: var(--accent);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.advantage-item h4 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.advantage-item p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+/* ============================================
+   7. 联系我们
+   ============================================ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.contact-icon {
+    font-size: 26px;
+    width: 52px;
+    height: 52px;
+    line-height: 52px;
+    text-align: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(45, 125, 210, 0.08);
+    transition: all 0.3s;
+}
+
+.contact-item:hover .contact-icon {
+    background: var(--accent);
+    transform: scale(1.05);
+}
+
+.contact-detail h4 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.contact-detail a {
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.contact-detail a:hover {
+    color: var(--accent-dark);
+    text-decoration: underline;
+}
+
+.contact-detail p {
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+.contact-map .image-placeholder {
+    min-height: 320px;
+}
+
+/* ============================================
+   8. 页脚
+   ============================================ */
+.footer {
+    background: var(--bg-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 36px 0;
+    text-align: center;
+}
+
+.footer-content p {
+    font-size: 14px;
+    line-height: 2;
+}
+
+.footer-content p:first-child {
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* ============================================
+   滚动淡入动画
+   ============================================ */
+.fade-in-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 产品卡片延迟 */
+.product-card:nth-child(2) { transition-delay: 0.1s; }
+.product-card:nth-child(3) { transition-delay: 0.2s; }
+.product-card:nth-child(4) { transition-delay: 0.1s; }
+.product-card:nth-child(5) { transition-delay: 0.2s; }
+.product-card:nth-child(6) { transition-delay: 0.3s; }
+
+/* 团队卡片延迟 */
+.team-card:nth-child(2) { transition-delay: 0.1s; }
+.team-card:nth-child(3) { transition-delay: 0.2s; }
+.team-card:nth-child(4) { transition-delay: 0.3s; }
+
+/* ============================================
+   响应式设计
+   ============================================ */
+
+/* --- 平板 (768px - 1024px) --- */
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 40px;
+    }
+}
+
+/* --- 手机 (< 768px) --- */
+@media (max-width: 768px) {
+    :root {
+        --nav-height: 56px;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    /* 移动端导航 */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 260px;
+        height: 100vh;
+        flex-direction: column;
+        background: #fff;
+        padding: 80px 24px 24px;
+        gap: 8px;
+        box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+        transition: right 0.35s ease;
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 16px;
+    }
+
+    /* 移动端遮罩 */
+    .nav-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s;
+    }
+
+    .nav-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* 关于我们 */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about-stats {
+        gap: 20px;
+        justify-content: center;
+    }
+
+    /* 产品 */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* 团队 */
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    /* 优势 */
+    .advantages-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    /* 联系 */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* Logo 文字在手机上缩小 */
+    .logo-text {
+        font-size: 15px;
+    }
+}
+
+/* --- 小手机 (< 480px) --- */
+@media (max-width: 480px) {
+    .hero-title {
+        letter-spacing: 2px;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 4px;
+    }
+
+    .about-stats {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .stat-item {
+        flex: 1 1 30%;
+        min-width: 80px;
+    }
+}
