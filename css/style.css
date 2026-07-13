@@ -361,8 +361,30 @@ img {
     align-items: center;
 }
 
-.about-image .image-placeholder {
-    min-height: 380px;
+/* 关于我们 - 全宽（无图片时） */
+.about-text-full {
+    grid-column: 1 / -1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* 产品图片 */
+.product-img-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--bg-alt);
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrap img {
+    transform: scale(1.05);
 }
 
 .about-text h3 {
@@ -572,10 +594,12 @@ img {
    7. 联系我们
    ============================================ */
 .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-info {
+    max-width: 600px;
 }
 
 .contact-info {
@@ -630,9 +654,6 @@ img {
     font-size: 15px;
 }
 
-.contact-map .image-placeholder {
-    min-height: 320px;
-}
 
 /* ============================================
    8. 页脚
